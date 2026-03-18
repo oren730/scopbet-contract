@@ -1,0 +1,3 @@
+target/deploy/
+node_modules/
+.anchor/

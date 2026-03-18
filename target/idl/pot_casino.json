@@ -1,0 +1,504 @@
+{
+  "version": "0.1.0",
+  "name": "pot_casino",
+  "instructions": [
+    {
+      "name": "initializePot",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "depositSol",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "depositSpl",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "potTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "withdrawSol",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawSpl",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "potTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "selectWinner",
+      "docs": [
+        "Unified winner selection across all 3 pots.",
+        "Reads all pot accounts, builds a combined hash seed, picks ONE winner.",
+        "Stores winner pubkey in each active pot for subsequent claim instructions."
+      ],
+      "accounts": [
+        {
+          "name": "solPot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "scopPot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "usdcPot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "caller",
+          "isMut": true,
+          "isSigner": true
+        }
+      ],
+      "args": [
+        {
+          "name": "solPriceCents",
+          "type": "u64"
+        },
+        {
+          "name": "scopPriceMicroCents",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claimSol",
+      "docs": [
+        "Claim SOL pot — winner must match stored winner from select_winner"
+      ],
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerAccount",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claimSpl",
+      "docs": [
+        "Claim SPL pot (SCOP or USDC) — winner must match stored winner from select_winner"
+      ],
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "potTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "migratePot",
+      "docs": [
+        "Migrate old pot accounts to new layout (adds 32-byte winner field)"
+      ],
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "resolveWinnerSol",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerAccount",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "resolveWinnerSpl",
+      "accounts": [
+        {
+          "name": "pot",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "potTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "winnerAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Pot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tokenType",
+            "type": "u8"
+          },
+          {
+            "name": "roundId",
+            "type": "u64"
+          },
+          {
+            "name": "totalAmount",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "winner",
+            "type": "publicKey"
+          },
+          {
+            "name": "participants",
+            "type": {
+              "vec": {
+                "defined": "OnChainParticipant"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "OnChainParticipant",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "address",
+            "type": "publicKey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "tokenType",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidTokenType",
+      "msg": "Invalid token type. Must be 0 (SOL), 1 (SCOP), or 2 (USDC)."
+    },
+    {
+      "code": 6001,
+      "name": "WrongTokenType",
+      "msg": "Wrong token type for this pot."
+    },
+    {
+      "code": 6002,
+      "name": "RoundAlreadyStarted",
+      "msg": "Round already started. Cannot withdraw."
+    },
+    {
+      "code": 6003,
+      "name": "NotAParticipant",
+      "msg": "You are not a participant in this pot."
+    },
+    {
+      "code": 6004,
+      "name": "WrongWinner",
+      "msg": "Wrong winner account. Winner is determined deterministically."
+    },
+    {
+      "code": 6005,
+      "name": "WinnerNotSelected",
+      "msg": "Winner has not been selected yet. Call select_winner first."
+    },
+    {
+      "code": 6006,
+      "name": "NoPotActive",
+      "msg": "No pot has active participants."
+    },
+    {
+      "code": 6007,
+      "name": "RoundPendingClaim",
+      "msg": "Round is pending claim. Cannot deposit until winner claims."
+    }
+  ]
+}
